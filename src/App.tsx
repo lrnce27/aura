@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -8,8 +7,9 @@ import {
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-// Context Provider
+// Context Providers
 import { ClassProvider } from "@/context/ClassContext";
+import { TemplateProvider } from "@/context/TemplateContext";
 
 // Layout
 import MainLayout from "@/layouts/MainLayout";
@@ -24,57 +24,62 @@ import AssessmentChecking from "@/pages/AssessmentChecking";
 import Attendance from "@/pages/Attendance";
 import Gradebook from "@/pages/Gradebook";
 import AIAssistant from "@/pages/AIAssistant";
+import Templates from "@/pages/Templates";
 import Analytics from "@/pages/Analytics";
 import Settings from "@/pages/Settings";
 
 export default function App() {
   return (
     <ClassProvider>
-      <TooltipProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<MainLayout />}>
-              <Route
-                index
-                element={<Navigate to="/dashboard" replace />}
-              />
+      <TemplateProvider>
+        <TooltipProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<MainLayout />}>
+                <Route
+                  index
+                  element={<Navigate to="/dashboard" replace />}
+                />
 
-              <Route path="dashboard" element={<Dashboard />} />
+                <Route path="dashboard" element={<Dashboard />} />
 
-              <Route path="classes" element={<Classes />} />
+                <Route path="classes" element={<Classes />} />
 
-              <Route
-                path="classes/:id"
-                element={<ClassDetails />}
-              />
+                <Route
+                  path="classes/:id"
+                  element={<ClassDetails />}
+                />
 
-              <Route path="materials" element={<Materials />} />
+                <Route path="materials" element={<Materials />} />
 
-              <Route path="assessments" element={<Assessments />} />
+                <Route path="assessments" element={<Assessments />} />
 
-              <Route
-                path="checking"
-                element={<AssessmentChecking />}
-              />
+                <Route
+                  path="checking"
+                  element={<AssessmentChecking />}
+                />
 
-              <Route path="attendance" element={<Attendance />} />
+                <Route path="attendance" element={<Attendance />} />
 
-              <Route path="gradebook" element={<Gradebook />} />
+                <Route path="gradebook" element={<Gradebook />} />
 
-              <Route path="ai-assistant" element={<AIAssistant />} />
+                <Route path="ai-assistant" element={<AIAssistant />} />
 
-              <Route path="analytics" element={<Analytics />} />
+                <Route path="templates" element={<Templates />} />
 
-              <Route path="settings" element={<Settings />} />
+                <Route path="analytics" element={<Analytics />} />
 
-              <Route
-                path="*"
-                element={<Navigate to="/dashboard" replace />}
-              />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
+                <Route path="settings" element={<Settings />} />
+
+                <Route
+                  path="*"
+                  element={<Navigate to="/dashboard" replace />}
+                />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </TemplateProvider>
     </ClassProvider>
   );
 }

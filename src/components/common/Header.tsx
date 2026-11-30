@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 
 import {
@@ -30,6 +29,7 @@ const pageTitles: Record<string, string> = {
   "/attendance": "Attendance",
   "/gradebook": "Gradebook",
   "/ai-assistant": "AI Assistant",
+  "/templates": "Instructional Templates",
   "/analytics": "Analytics",
   "/settings": "Settings",
 };

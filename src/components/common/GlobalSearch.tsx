@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -12,6 +11,7 @@ import {
   CalendarCheck,
   BookOpen,
   Sparkles,
+  LayoutTemplate,
   ChartNoAxesCombined,
   Settings,
   ArrowUpRight,
@@ -76,6 +76,14 @@ const searchItems = [
     path: "/ai-assistant",
     icon: Sparkles,
     keywords: "ai generate lesson quiz activity teaching assistant",
+  },
+  {
+    title: "Instructional Templates",
+    description: "Create and manage reusable instructional templates",
+    path: "/templates",
+    icon: LayoutTemplate,
+    keywords:
+      "template templates lesson plan presentation teaching aid activity quiz built-in private custom formatting bloom taxonomy",
   },
   {
     title: "Analytics",

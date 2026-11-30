@@ -1,4 +1,3 @@
-
 import {
   LayoutDashboard,
   Users,
@@ -8,6 +7,7 @@ import {
   CalendarCheck,
   BookOpen,
   Sparkles,
+  LayoutTemplate,
   ChartNoAxesCombined,
   Settings,
   LogOut,
@@ -65,6 +65,11 @@ const navigation = [
     name: "AI Assistant",
     icon: Sparkles,
     path: "/ai-assistant",
+  },
+  {
+    name: "Instructional Templates",
+    icon: LayoutTemplate,
+    path: "/templates",
   },
   {
     name: "Analytics",
